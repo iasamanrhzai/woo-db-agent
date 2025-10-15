@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "woo-db-agent"
+version = "0.1.2"
+description = "An A.I Agent responsible for Generating and executing SQL queries for WooCommerce using Google Gemini API"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+keywords = [
+    "woocommerce", "sql", "gemini", "ai", "query-generator",
+    "mysql", "natural-language", "database", "e-commerce"
+]
+
+authors = [
+    { name = "iasaman rhzai", email = "iasaman.rhzai@gmail.com" }
+]
+maintainers = [
+    { name = "iasaman rhzai", email = "iasaman.rhzai@gmail.com" }
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Database",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent"
+]
+
+dependencies = [
+    "google-generativeai>=0.3.0",
+    "mysql-connector-python>=8.0.0",
+    "tabulate>=0.9.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/iasamanrhzai/woo-db-agent"
+Repository = "https://github.com/iasamanrhzai/woo-db-agent"
+Documentation = "https://github.com/iasamanrhzai/woo-db-agent/blob/main/README.md"
+"Bug Tracker" = "https://github.com/iasamanrhzai/woo-db-agent/issues"
+
+[project.scripts]
+woo-gemini-query = "woodbagent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["woocommerce_gemini_query"]
+
+[tool.setuptools.package-data]
+woocommerce_gemini_query = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
